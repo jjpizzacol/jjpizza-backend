@@ -21,8 +21,8 @@ Backend REST API para la aplicación de menú digital de Pizzería JJ, desarroll
 
 1. **Clonar el repositorio:**
 ```bash
-git clone https://github.com/TU_USUARIO/jj-pizza-backend.git
-cd jj-pizza-backend
+git clone https://github.com/jjpizzacol/jjpizza-backend.git
+cd jjpizza-backend
 ```
 
 2. **Instalar dependencias:**
@@ -205,7 +205,7 @@ Pizzería JJ
 
 ## 🔗 Enlaces
 
-- [Frontend Repository](https://github.com/TU_USUARIO/jj-pizza-frontend)
+- [Frontend Repository](https://github.com/jjpizzacol/jjpizza-frontend)
 - [MongoDB Atlas](https://www.mongodb.com/cloud/atlas)
 - [Express Documentation](https://expressjs.com/)
 - [Mongoose Documentation](https://mongoosejs.com/)
