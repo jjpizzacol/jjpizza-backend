@@ -1,5 +1,6 @@
 import express from 'express';
 import Product from '../models/Product.js';
+import { authenticateToken } from '../middleware/auth.js';
 
 const router = express.Router();
 
@@ -26,8 +27,8 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// POST create new product
-router.post('/', async (req, res) => {
+// POST create new product (PROTECTED)
+router.post('/', authenticateToken, async (req, res) => {
   try {
     const product = new Product(req.body);
     const savedProduct = await product.save();
@@ -37,8 +38,8 @@ router.post('/', async (req, res) => {
   }
 });
 
-// PUT update product
-router.put('/:id', async (req, res) => {
+// PUT update product (PROTECTED)
+router.put('/:id', authenticateToken, async (req, res) => {
   try {
     const product = await Product.findByIdAndUpdate(
       req.params.id,
@@ -54,8 +55,8 @@ router.put('/:id', async (req, res) => {
   }
 });
 
-// DELETE product
-router.delete('/:id', async (req, res) => {
+// DELETE product (PROTECTED)
+router.delete('/:id', authenticateToken, async (req, res) => {
   try {
     const product = await Product.findByIdAndDelete(req.params.id);
     if (!product) {
